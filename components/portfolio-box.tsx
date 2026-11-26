@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { PortfolioProject } from "@/data";
-import { ExternalLink, Github, Clock, Layers, Sparkles } from "lucide-react";
+import { PortfolioCarousel } from "@/components/portfolio-carousel";
+import { ExternalLink, Github, Clock, Sparkles } from "lucide-react";
 
 interface PortfolioBoxProps {
   data: PortfolioProject;
@@ -10,13 +10,14 @@ interface PortfolioBoxProps {
 export const PortfolioBox = (props: PortfolioBoxProps) => {
   const { data } = props;
   const {
-    id,
     title,
     subtitle,
     categoryLabel,
     image,
+    images,
     urlGithub,
     urlDemo,
+    demoLabel,
     description,
     tags,
     featured,
@@ -24,6 +25,7 @@ export const PortfolioBox = (props: PortfolioBoxProps) => {
     highlights,
   } = data;
 
+  const projectImages = images?.length ? images : image ? [image] : [];
   const hasDemo = urlDemo && urlDemo !== "#!" && urlDemo !== "#";
   const hasGithub = urlGithub && urlGithub !== "#!" && urlGithub !== "#";
 
@@ -36,28 +38,22 @@ export const PortfolioBox = (props: PortfolioBoxProps) => {
       <div>
         {/* Image Container */}
         <div className="relative overflow-hidden rounded-lg mb-4 bg-slate-900 border border-slate-700/50">
-          <Image
-            src={image}
-            alt={title}
-            width={600}
-            height={400}
-            className="w-full h-52 sm:h-64 object-cover transition-transform duration-500 group-hover:scale-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/30 to-transparent opacity-70 group-hover:opacity-40 transition-opacity duration-300" />
+          <PortfolioCarousel images={projectImages} title={title} />
+          <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-navy-950/90 via-navy-950/30 to-transparent opacity-70 group-hover:opacity-40 transition-opacity duration-300" />
 
           {/* Category Badge */}
-          <div className="absolute top-3 left-3 px-3 py-1 bg-slate-900/90 backdrop-blur-md border border-slate-700/60 rounded-full text-xs font-semibold text-slate-200">
+          <div className="pointer-events-none absolute top-3 left-3 z-10 px-3 py-1 bg-slate-900/90 backdrop-blur-md border border-slate-700/60 rounded-full text-xs font-semibold text-slate-200">
             {categoryLabel}
           </div>
 
           {/* Status Badge */}
           {inProgress ? (
-            <div className="absolute top-3 right-3 px-3 py-1 bg-amber-500/90 text-slate-950 font-bold backdrop-blur-md rounded-full text-xs flex items-center gap-1 shadow-md">
+            <div className="pointer-events-none absolute top-3 right-3 z-10 px-3 py-1 bg-amber-500/90 text-slate-950 font-bold backdrop-blur-md rounded-full text-xs flex items-center gap-1 shadow-md">
               <Clock size={12} />
               <span>En Preparación</span>
             </div>
           ) : featured ? (
-            <div className="absolute top-3 right-3 px-3 py-1 bg-tech-500/90 text-white font-semibold backdrop-blur-md rounded-full text-xs flex items-center gap-1 shadow-md">
+            <div className="pointer-events-none absolute top-3 right-3 z-10 px-3 py-1 bg-tech-500/90 text-white font-semibold backdrop-blur-md rounded-full text-xs flex items-center gap-1 shadow-md">
               <Sparkles size={12} />
               <span>Destacado</span>
             </div>
@@ -110,15 +106,15 @@ export const PortfolioBox = (props: PortfolioBoxProps) => {
       {/* Action Buttons */}
       <div className="pt-4 border-t border-slate-700/50 flex flex-wrap gap-3">
         {hasDemo ? (
-          <Link
+          <a
             href={urlDemo}
             target="_blank"
             rel="noopener noreferrer"
             className="flex-1 btn-primary text-center text-xs sm:text-sm py-2 px-4 flex items-center justify-center gap-1.5"
           >
-            <span>Ver Proyecto / Demo</span>
+            <span>{demoLabel ?? "Ver Proyecto / Demo"}</span>
             <ExternalLink size={14} />
-          </Link>
+          </a>
         ) : inProgress ? (
           <div className="flex-1 py-2 px-4 text-center text-xs sm:text-sm font-medium bg-slate-800/80 border border-amber-500/30 text-amber-300/90 rounded-lg">
             Documentación técnica en proceso

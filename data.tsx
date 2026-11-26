@@ -1,3 +1,4 @@
+import { StaticImageData } from "next/image";
 import {
   BookText,
   HomeIcon,
@@ -11,6 +12,16 @@ import {
   Bot,
   Compass,
 } from "lucide-react";
+
+import hpressImage4 from "@/assets/hpres_portafolio/image-4.png";
+import casa6PisosFachada from "@/assets/calculo_estructural_casa6Pisos/fachada.jpeg";
+import casa6PisosRevit from "@/assets/calculo_estructural_casa6Pisos/ModeladoRevit.png";
+import casa6PisosRobot from "@/assets/calculo_estructural_casa6Pisos/robotAnalisis.png";
+import casa6PisosCortantes from "@/assets/calculo_estructural_casa6Pisos/CalculoCortantes.png";
+import casa6PisosMomentos from "@/assets/calculo_estructural_casa6Pisos/calculoMomentos.png";
+import loveArtImage3 from "@/assets/loveARt_portafolio/image-3.png";
+import digiCardImage2 from "@/assets/DigiCard_portafolio/image-2.png";
+import webPageImage1 from "@/assets/paginaweb_portafolio/image-1.jpg";
 
 export const socialNetworks = [
   {
@@ -148,15 +159,19 @@ export const serviceData = [
   },
 ];
 
+export type PortfolioImageSource = string | StaticImageData;
+
 export interface PortfolioProject {
   id: number;
   title: string;
   subtitle?: string;
   category: "saas" | "bim" | "web";
   categoryLabel: string;
-  image: string;
+  image?: PortfolioImageSource;
+  images: PortfolioImageSource[];
   urlGithub: string;
   urlDemo: string;
+  demoLabel?: string;
   description: string;
   tags: string[];
   featured?: boolean;
@@ -171,7 +186,7 @@ export const dataPortfolio: PortfolioProject[] = [
     subtitle: "Construction Estimating & Project Management Platform",
     category: "saas",
     categoryLabel: "Construction Tech SaaS",
-    image: "/image-4.png",
+    images: [hpressImage4],
     urlGithub: "https://github.com/mirco-calle",
     urlDemo: "https://hpress.netlify.app/",
     description:
@@ -197,9 +212,16 @@ export const dataPortfolio: PortfolioProject[] = [
     subtitle: "Caso de Estudio Práctico (Revit + Robot Structural Analysis)",
     category: "bim",
     categoryLabel: "Ingeniería & BIM",
-    image: "/work-1.jpeg",
+    images: [
+      casa6PisosFachada,
+      casa6PisosRevit,
+      casa6PisosRobot,
+      casa6PisosCortantes,
+      casa6PisosMomentos,
+    ],
     urlGithub: "#!",
-    urlDemo: "#!",
+    urlDemo: "/docs/Memoria_Calculo_Estructural_casa6pisos.pdf",
+    demoLabel: "Ver Documentación Técnica",
     description:
       "Proyecto en fase de documentación técnica integral: modelado geométrico en Autodesk Revit, vinculación con Autodesk Robot Structural Analysis para análisis de esfuerzos y generación de planos de armado y cómputos métricos.",
     tags: [
@@ -210,7 +232,6 @@ export const dataPortfolio: PortfolioProject[] = [
       "Cómputos Métricos",
     ],
     featured: true,
-    inProgress: true,
     highlights: [
       "Modelado analítico y estructural coordinado",
       "Extracción paramétrica de tablas de cuantías de materiales",
@@ -223,7 +244,7 @@ export const dataPortfolio: PortfolioProject[] = [
     subtitle: "Software de Escritorio para Realidad Aumentada & 3D",
     category: "saas",
     categoryLabel: "Software & 3D",
-    image: "/image-3.png",
+    images: [loveArtImage3],
     urlGithub: "https://github.com/mirco-calle/loveARt-web",
     urlDemo: "https://loveartweb.netlify.app/",
     description:
@@ -245,7 +266,7 @@ export const dataPortfolio: PortfolioProject[] = [
     subtitle: "Arquitectura Multi-Inquilino & Gestión Digital",
     category: "saas",
     categoryLabel: "SaaS Platform",
-    image: "/image-2.png",
+    images: [digiCardImage2],
     urlGithub: "https://github.com/mirco-calle/digital_menu_for_restaurants",
     urlDemo: "https://digicardbo.netlify.app/",
     description:
@@ -262,7 +283,7 @@ export const dataPortfolio: PortfolioProject[] = [
     subtitle: "Desarrollo Web Frontend Responsivo",
     category: "web",
     categoryLabel: "Web Development",
-    image: "/image-1.jpg",
+    images: [webPageImage1],
     urlGithub: "https://github.com/mirco-calle/RestaurantPageByMirco.git",
     urlDemo: "https://pizza-page-by-mircodev.netlify.app/",
     description:
