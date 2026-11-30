@@ -187,7 +187,7 @@ export const dataPortfolio: PortfolioProject[] = [
     category: "saas",
     categoryLabel: "Construction Tech SaaS",
     images: [hpressImage4],
-    urlGithub: "https://github.com/mirco-calle",
+    urlGithub: "https://github.com/mirco-calle/Hpress_portafolio",
     urlDemo: "https://hpress.netlify.app/",
     description:
       "Plataforma SaaS multi-tenant diseñada para ingenieros civiles y empresas constructoras. Permite el cálculo ágil y riguroso de presupuestos de obra, gestión de análisis de precios unitarios (APUs) y catálogo centralizado de insumos y recursos.",
@@ -267,7 +267,7 @@ export const dataPortfolio: PortfolioProject[] = [
     category: "saas",
     categoryLabel: "SaaS Platform",
     images: [digiCardImage2],
-    urlGithub: "https://github.com/mirco-calle/digital_menu_for_restaurants",
+    urlGithub: "https://github.com/mirco-calle/DigiCard_Portafolio",
     urlDemo: "https://digicardbo.netlify.app/",
     description:
       "Plataforma SaaS multi-tenant que demuestra solvencia en arquitectura de software: aislamiento seguro de bases de datos por cliente, paneles administrativos independientes y alta disponibilidad.",
