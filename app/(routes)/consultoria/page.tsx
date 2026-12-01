@@ -1,54 +1,92 @@
+"use client";
+
 import { ConsultationForm } from "@/components/consultation/consultation-form";
 import TransitionPage from "@/components/TransitionPage";
 import { CircleImage } from "@/components/circle-image";
+import { useLanguage } from "@/components/language-provider";
 
 export default function ConsultoriaPage() {
+  const { locale } = useLanguage();
+  const isEn = locale === "en";
+
+  const benefits = isEn
+    ? [
+        {
+          icon: "🛡️",
+          title: "MVP & Security Review",
+          description:
+            "Identify multi-tenant isolation gaps, permission flaws, and backend bottlenecks before beta launch.",
+        },
+        {
+          icon: "☁️",
+          title: "Cloud Architecture Plan",
+          description:
+            "Clear recommendations on Microsoft Azure, Supabase RLS, authentication, and mobile synchronization.",
+        },
+        {
+          icon: "✨",
+          title: "UI/UX Polish Roadmap",
+          description:
+            "Actionable priorities to turn a functional prototype into a reliable, user-ready product.",
+        },
+        {
+          icon: "⚙️",
+          title: "Care Plan & Support Scope",
+          description:
+            "Transparent monthly maintenance, backups, monitoring, and SLA options after launch.",
+        },
+      ]
+    : [
+        {
+          icon: "🛡️",
+          title: "Revisión de MVP & Seguridad",
+          description:
+            "Detectamos brechas de aislamiento multi-tenant, permisos y cuellos de botella antes de salir a beta.",
+        },
+        {
+          icon: "☁️",
+          title: "Plan de Arquitectura Cloud",
+          description:
+            "Recomendaciones claras sobre Microsoft Azure, Supabase RLS, autenticación y sincronización móvil.",
+        },
+        {
+          icon: "✨",
+          title: "Hoja de Ruta UI/UX",
+          description:
+            "Prioridades concretas para convertir un prototipo funcional en un producto pulido y confiable.",
+        },
+        {
+          icon: "⚙️",
+          title: "Alcance de Care Plan & Soporte",
+          description:
+            "Opciones transparentes de monitoreo, backups, actualizaciones y soporte mensual post-lanzamiento.",
+        },
+      ];
+
   return (
     <>
       <TransitionPage />
       <CircleImage />
 
-      <div className="container max-w-4xl mx-auto px-6 py-20">
+      <div className="container max-w-4xl mx-auto px-6 pt-36 pb-24">
         <ConsultationForm />
 
-        {/* Benefits Section */}
         <section className="mt-16">
-          <h3 className="text-2xl font-bold text-center mb-8">
-            ¿Qué obtendrás en la consultoría?
-          </h3>
+          <h2 className="text-2xl font-bold text-center mb-8">
+            {isEn
+              ? "What You Get in This Technical Call"
+              : "¿Qué obtendrás en esta llamada técnica?"}
+          </h2>
           <div className="grid md:grid-cols-2 gap-6">
-            <div className="card p-6">
-              <div className="text-3xl mb-3">🎯</div>
-              <h4 className="text-lg font-bold mb-2">Análisis Personalizado</h4>
-              <p className="text-sm text-slate-300">
-                Revisamos tus procesos actuales e identificamos oportunidades de
-                automatización específicas para tu negocio.
-              </p>
-            </div>
-            <div className="card p-6">
-              <div className="text-3xl mb-3">📊</div>
-              <h4 className="text-lg font-bold mb-2">Plan de Acción</h4>
-              <p className="text-sm text-slate-300">
-                Te entrego un plan priorizado de qué automatizar primero según
-                impacto y facilidad de implementación.
-              </p>
-            </div>
-            <div className="card p-6">
-              <div className="text-3xl mb-3">💡</div>
-              <h4 className="text-lg font-bold mb-2">Recomendaciones</h4>
-              <p className="text-sm text-slate-300">
-                Sugerencias de herramientas y tecnologías específicas para tu
-                caso de uso.
-              </p>
-            </div>
-            <div className="card p-6">
-              <div className="text-3xl mb-3">💰</div>
-              <h4 className="text-lg font-bold mb-2">Estimación de ROI</h4>
-              <p className="text-sm text-slate-300">
-                Cálculo aproximado del retorno de inversión y tiempo de
-                recuperación.
-              </p>
-            </div>
+            {benefits.map((item) => (
+              <div key={item.title} className="card p-6">
+                <div className="text-3xl mb-3" aria-hidden="true">
+                  {item.icon}
+                </div>
+                <h3 className="text-lg font-bold mb-2">{item.title}</h3>
+                <p className="text-sm text-slate-300">{item.description}</p>
+              </div>
+            ))}
           </div>
         </section>
       </div>

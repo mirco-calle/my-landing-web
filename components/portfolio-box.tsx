@@ -1,14 +1,19 @@
+"use client";
+
 import Link from "next/link";
 import { PortfolioProject } from "@/data";
 import { PortfolioCarousel } from "@/components/portfolio-carousel";
-import { ExternalLink, Github, Clock, Sparkles } from "lucide-react";
+import { ExternalLink, Github, Lock, Sparkles } from "lucide-react";
+import { useLanguage } from "./language-provider";
 
 interface PortfolioBoxProps {
   data: PortfolioProject;
 }
 
-export const PortfolioBox = (props: PortfolioBoxProps) => {
-  const { data } = props;
+export const PortfolioBox = ({ data }: PortfolioBoxProps) => {
+  const { locale } = useLanguage();
+  const isEn = locale === "en";
+
   const {
     title,
     subtitle,
@@ -21,7 +26,7 @@ export const PortfolioBox = (props: PortfolioBoxProps) => {
     description,
     tags,
     featured,
-    inProgress,
+    isPrivateClient,
     highlights,
   } = data;
 
@@ -30,7 +35,7 @@ export const PortfolioBox = (props: PortfolioBoxProps) => {
   const hasGithub = urlGithub && urlGithub !== "#!" && urlGithub !== "#";
 
   return (
-    <div
+    <article
       className={`group card p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 hover:border-tech-500/60 hover:shadow-glow-blue relative ${
         featured ? "border-tech-500/40 bg-slate-800/70" : "border-slate-700/50"
       }`}
@@ -47,24 +52,24 @@ export const PortfolioBox = (props: PortfolioBoxProps) => {
           </div>
 
           {/* Status Badge */}
-          {inProgress ? (
-            <div className="pointer-events-none absolute top-3 right-3 z-10 px-3 py-1 bg-amber-500/90 text-slate-950 font-bold backdrop-blur-md rounded-full text-xs flex items-center gap-1 shadow-md">
-              <Clock size={12} />
-              <span>En Preparación</span>
+          {isPrivateClient ? (
+            <div className="pointer-events-none absolute top-3 right-3 z-10 px-3 py-1 bg-emerald-500/90 text-slate-950 font-bold backdrop-blur-md rounded-full text-xs flex items-center gap-1 shadow-md">
+              <Lock size={12} aria-hidden="true" />
+              <span>{isEn ? "Client / NDA" : "Cliente / NDA"}</span>
             </div>
           ) : featured ? (
             <div className="pointer-events-none absolute top-3 right-3 z-10 px-3 py-1 bg-tech-500/90 text-white font-semibold backdrop-blur-md rounded-full text-xs flex items-center gap-1 shadow-md">
-              <Sparkles size={12} />
-              <span>Destacado</span>
+              <Sparkles size={12} aria-hidden="true" />
+              <span>{isEn ? "Featured" : "Destacado"}</span>
             </div>
           ) : null}
         </div>
 
         {/* Content */}
         <div className="mb-4">
-          <h3 className="text-xl sm:text-2xl font-bold mb-1.5 text-white group-hover:text-tech-300 transition-colors">
+          <h2 className="text-xl sm:text-2xl font-bold mb-1.5 text-white group-hover:text-tech-300 transition-colors">
             {title}
-          </h3>
+          </h2>
           {subtitle && (
             <p className="text-xs font-semibold text-tech-400 mb-3 uppercase tracking-wider">
               {subtitle}
@@ -75,12 +80,12 @@ export const PortfolioBox = (props: PortfolioBoxProps) => {
             {description}
           </p>
 
-          {/* Highlights if any */}
+          {/* Architectural Highlights */}
           {highlights && highlights.length > 0 && (
             <ul className="mb-4 space-y-1.5 border-l-2 border-tech-500/40 pl-3">
               {highlights.map((h, i) => (
-                <li key={i} className="text-xs text-slate-300 flex items-center gap-1.5">
-                  <span className="text-tech-400 font-bold">›</span>
+                <li key={i} className="text-xs text-slate-300 flex items-start gap-1.5">
+                  <span className="text-tech-400 font-bold" aria-hidden="true">›</span>
                   <span>{h}</span>
                 </li>
               ))}
@@ -110,34 +115,41 @@ export const PortfolioBox = (props: PortfolioBoxProps) => {
             href={urlDemo}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 btn-primary text-center text-xs sm:text-sm py-2 px-4 flex items-center justify-center gap-1.5"
+            className="flex-1 btn-primary text-center text-xs sm:text-sm py-2.5 px-4 flex items-center justify-center gap-1.5"
           >
-            <span>{demoLabel ?? "Ver Proyecto / Demo"}</span>
-            <ExternalLink size={14} />
+            <span>{demoLabel ?? (isEn ? "Live Demo" : "Ver Demo")}</span>
+            <ExternalLink size={14} aria-hidden="true" />
           </a>
-        ) : inProgress ? (
-          <div className="flex-1 py-2 px-4 text-center text-xs sm:text-sm font-medium bg-slate-800/80 border border-amber-500/30 text-amber-300/90 rounded-lg">
-            Documentación técnica en proceso
-          </div>
+        ) : isPrivateClient ? (
+          <Link
+            href="/contact"
+            className="flex-1 py-2.5 px-4 text-center text-xs sm:text-sm font-medium bg-slate-800/90 hover:bg-slate-700/90 border border-intelligent-500/30 text-intelligent-400 rounded-lg transition-colors flex items-center justify-center gap-1.5"
+          >
+            <Lock size={14} aria-hidden="true" />
+            <span>
+              {isEn
+                ? "Architecture Walkthrough on Call"
+                : "Solicitar Walkthrough Técnico"}
+            </span>
+          </Link>
         ) : (
-          <span className="flex-1 py-2 px-4 text-center text-xs text-slate-400 bg-slate-800/40 rounded-lg">
-            Demo privada
+          <span className="flex-1 py-2.5 px-4 text-center text-xs text-slate-400 bg-slate-800/40 rounded-lg">
+            {isEn ? "Private deployment" : "Demo privada"}
           </span>
         )}
 
         {hasGithub && (
-          <Link
+          <a
             href={urlGithub}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 rounded-lg transition-all duration-300 text-xs sm:text-sm font-medium flex items-center gap-1.5"
-            title="Ver repositorio GitHub"
+            className="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 rounded-lg transition-all duration-300 text-xs sm:text-sm font-medium flex items-center gap-1.5"
           >
-            <Github size={15} />
-            <span>Código</span>
-          </Link>
+            <Github size={15} aria-hidden="true" />
+            <span>{isEn ? "Code" : "Código"}</span>
+          </a>
         )}
       </div>
-    </div>
+    </article>
   );
 };

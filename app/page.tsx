@@ -4,12 +4,12 @@ import TransitionPage from "@/components/TransitionPage";
 
 export default function Home() {
   return (
-    <main>
+    <div>
       <TransitionPage />
       <div className="relative z-20">
         <Introduction />
         <AboutProfile />
       </div>
-    </main>
+    </div>
   );
 }
