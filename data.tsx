@@ -14,9 +14,18 @@ import {
 } from "lucide-react";
 import { Locale } from "@/components/language-provider";
 
-import hpressImage4 from "@/assets/hpres_portafolio/image-4.png";
+import hpressPresupuestos from "@/assets/hpres_portafolio/presupuestos.png";
+import hpressComputos from "@/assets/hpres_portafolio/computos.png";
+import hpressCurvaS from "@/assets/hpres_portafolio/curva s.png";
+import hpressAgente from "@/assets/hpres_portafolio/agente.png";
 import loveArtImage3 from "@/assets/loveARt_portafolio/image-3.png";
-import digiCardImage2 from "@/assets/DigiCard_portafolio/image-2.png";
+import digiCardImage1 from "@/assets/DigiCard_portafolio/1.png";
+import digiCardImage2 from "@/assets/DigiCard_portafolio/2.png";
+import digiCardImage3 from "@/assets/DigiCard_portafolio/3.png";
+import digiCardImage4 from "@/assets/DigiCard_portafolio/4.png";
+import digiCardImage5 from "@/assets/DigiCard_portafolio/5.png";
+import digiCardImage6 from "@/assets/DigiCard_portafolio/6.png";
+import digiCardImage7 from "@/assets/DigiCard_portafolio/7.png";
 import webPageImage1 from "@/assets/paginaweb_portafolio/image-1.jpg";
 
 export const socialNetworks = [
@@ -235,7 +244,12 @@ export const getPortfolioProjects = (locale: Locale): PortfolioProject[] =>
           subtitle: "Multi-Tenant Architecture · FinOps & Catalog Engine",
           category: "saas",
           categoryLabel: "SaaS Multi-Tenant",
-          images: [hpressImage4],
+          images: [
+            hpressPresupuestos,
+            hpressComputos,
+            hpressCurvaS,
+            hpressAgente,
+          ],
           urlGithub: "https://github.com/mirco-calle/Hpress_portafolio",
           urlDemo: "https://hpress.netlify.app/",
           demoLabel: "Live Demo",
@@ -262,7 +276,15 @@ export const getPortfolioProjects = (locale: Locale): PortfolioProject[] =>
           subtitle: "Tenant Isolation · Admin Panels & REST APIs",
           category: "saas",
           categoryLabel: "SaaS Platform",
-          images: [digiCardImage2],
+          images: [
+            digiCardImage1,
+            digiCardImage2,
+            digiCardImage3,
+            digiCardImage4,
+            digiCardImage5,
+            digiCardImage6,
+            digiCardImage7,
+          ],
           urlGithub: "https://github.com/mirco-calle/DigiCard_Portafolio",
           urlDemo: "https://digicardbo.netlify.app/",
           demoLabel: "Live Demo",
@@ -354,7 +376,12 @@ export const getPortfolioProjects = (locale: Locale): PortfolioProject[] =>
           subtitle: "Arquitectura Multi-Tenant · Motor Financiero & Catálogos",
           category: "saas",
           categoryLabel: "SaaS Multi-Tenant",
-          images: [hpressImage4],
+          images: [
+            hpressPresupuestos,
+            hpressComputos,
+            hpressCurvaS,
+            hpressAgente,
+          ],
           urlGithub: "https://github.com/mirco-calle/Hpress_portafolio",
           urlDemo: "https://hpress.netlify.app/",
           demoLabel: "Ver Demo",
@@ -381,7 +408,15 @@ export const getPortfolioProjects = (locale: Locale): PortfolioProject[] =>
           subtitle: "Aislamiento de Inquilinos · Paneles & APIs REST",
           category: "saas",
           categoryLabel: "SaaS Platform",
-          images: [digiCardImage2],
+          images: [
+            digiCardImage1,
+            digiCardImage2,
+            digiCardImage3,
+            digiCardImage4,
+            digiCardImage5,
+            digiCardImage6,
+            digiCardImage7,
+          ],
           urlGithub: "https://github.com/mirco-calle/DigiCard_Portafolio",
           urlDemo: "https://digicardbo.netlify.app/",
           demoLabel: "Ver Demo",
